@@ -1,12 +1,12 @@
-# 🧩 idea-to-skill（从想法到 Skill）
+# 🧩 SkillFather（从一句话想法到可验收 Agent Skill 的元技能）
 
-一个面向 AI Coding Agent 的极简单文件元技能（Meta-Skill）：**只给一句话 Skill 想法，AI 通过场景采访理清触发边界与红线、产出完整技能规格与流程图、构建可点击交互沙盒原型、设计渐进式披露架构与验收清单，并在「技能作者与独立评审分离」的机制下，完成冷启动验收与安装交付。**
+一个面向 AI Coding Agent 的极简单文件元技能（Meta-Skill），秉持**「产品经理主导规则定义与独立评审分离机制」**：**只给一句话想法，AI 通过结构化采访协助你厘清业务规则、触发边界与合规红线，产出完整技能规格（Skill PRD）与全套流程图、制作可点击交互沙盒原型、设计渐进式披露架构与可溯源验收清单，再由「技能作者」与「冷启动独立评审者」分离完成编写、盲测与安装交付。**
 
-Turn a one-line Skill idea into a complete, tested, and ready-to-install Agent Skill package through structured interviewing, specification, Mermaid diagrams, an interactive sandbox prototype, progressive-disclosure architecture, and cold-start independent evaluation.
+SkillFather turns a one-line idea into a production-ready, independently evaluated Agent Skill — putting product-manager-led rule definition in your hands while separating Skill authoring from cold-start evaluation.
 
 > 本仓库遵循跨平台通用的 Agent Skills `SKILL.md` 规范，单文件自包含、零外部脚本依赖，不绑定特定编码工具或模型。工作流设计与工程化验收机制启发自 [fdehub/idea-to-dev](https://github.com/fdehub/idea-to-dev)。
 
-[Skill 指令入口](SKILL.md) · [MIT 许可证](LICENSE)
+[Skill 指令入口](SKILL.md) · [MIT 许可证](LICENSE) · [反馈问题](https://github.com/fdehub/SkillFather/issues)
 
 ---
 
@@ -14,18 +14,18 @@ Turn a one-line Skill idea into a complete, tested, and ready-to-install Agent S
 
 1. **极简单文件，拿走即用**
    - 核心 Skill 仅包含唯一文件 [SKILL.md](SKILL.md)（共 **365 行**），将作者/独立评审提示词等全部自包含在内且严格控制在 500 行精简预算内，复制单个文件或克隆仓库即可直接生效。
-2. **先定边界与规格，再动笔写 Skill**
+2. **产品经理主导规则定义，先定基线再动笔**
    - 严格按 **场景与边界采访 → 技能规格说明（Skill PRD）→ 触发/主流程/能力/状态图 → 交互沙盒试跑原型 → 技能包架构与渐进式披露设计 → 验收清单与测试集 → 作者编写 & 独立评审验收 → 交付与安装** 推进（Step 0–Step 8）。
-   - 每个阶段均由用户「删、留、改」确认基线并记入 `docs/决策记录.md`，跨会话可随时断点续做。
+   - 每个阶段均由产品经理 / 业务负责人主导定义规则并对 AI 草稿做「删、留、改」，确认基线后记入 `docs/决策记录.md`，跨会话可随时断点续做。
 3. **写前先「试跑」：单文件交互沙盒原型**
    - 在真正写目标 Skill 指令之前，先产出单文件可点击的 `prototype/index.html`，内置 4 个交互视图：
      - **触发雷达模拟器**：点击正例 / 反例 / 边界 Prompt，直观验证是否触发、命中依据与预计上下文负载；
      - **端到端对话走查**：步进式回放 AI 采访决策卡、阶段确认与最终交付体验；
      - **异常与红线演练**：模拟缺材料强行补全、跳过人工门禁等诱导场景，验证拦截与降级效果；
      - **产出物样张预览**：提前预览目标 Skill 最终输出的成品结构与排版风格。
-4. **「作者」与「独立评审者」严格权限隔离**
-   - **技能作者**：负责编写并完善目标 `skill/<skill-name>/`，自测通过后只能改 `implemented: true`，严禁修改 `passes`、`review.md`、`evals/triggers.json` 或 `evals/fixtures/`。
-   - **独立评审者**：必须在**全新冷启动会话**中验证（不信任 `progress.md` 作者自述，仅凭 `SKILL.md` 实测），执行触发盲测、冷启动走查、脚本异常处理与 3 条回归抽查后才可标 `passes: true`，且严禁修改 `skill/` 下任何文件；每轮完成后通过 `git diff --stat` 核对改动边界。
+4. **独立评审分离机制，杜绝「自写自通」**
+   - **技能作者（`author`）**：负责编写并完善目标 `skill/<skill-name>/`，自测通过后只能改 `implemented: true`，严禁修改 `passes`、`review.md`、`evals/triggers.json` 或 `evals/fixtures/`。
+   - **独立评审者（`evaluator`）**：必须在**全新冷启动会话**中验证（不信任 `progress.md` 作者自述，仅凭 `SKILL.md` 实测），执行触发盲测、冷启动走查、脚本异常处理与 3 条回归抽查后才可标 `passes: true`，且严禁修改 `skill/` 下任何文件；每轮完成后通过 `git diff --stat` 核对改动边界。
 5. **清晰的负向触发边界**
    - 在 YAML frontmatter 的 `description` 中内置 5 条明确排除条件，避免与现有工作流（改已有 Skill、配 Agent 人设、写一次性文档/脚本、开发完整软件、装第三方插件）互相抢触发。
 
@@ -34,8 +34,8 @@ Turn a one-line Skill idea into a complete, tested, and ready-to-install Agent S
 ## 仓库结构
 
 ```text
-idea-to-skill/
-├── SKILL.md     # Skill 主指令文件（唯一核心文件，365 行）
+SkillFather/
+├── SKILL.md     # Skill 主指令文件（唯一核心文件，365 行，name: skill-father）
 ├── README.md    # 本说明文档
 ├── LICENSE      # MIT 开源许可证
 └── .gitignore   # 本地密钥与临时日志排除规则
@@ -47,40 +47,40 @@ idea-to-skill/
 
 ### 方式一：安装到支持 Agent Skills 的 AI 客户端
 
-> 提示：将命令中的 `<your-username>` 替换为你托管本仓库的真实 GitHub 用户名。如果目标目录已存在，请先检查其中内容再覆盖。安装后请**新开一个会话**以加载新 Skill。
+> 提示：安装后请**新开一个会话**以加载 `skill-father`。如果目标目录已存在，请先检查其中内容再覆盖。
 
 - **Antigravity**：克隆到全局配置目录（对所有项目生效）或单个项目的 `.agents/skills/` 下：
 
   ```powershell
   # Windows PowerShell 示例（全局）
   New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills" | Out-Null
-  git clone https://github.com/<your-username>/idea-to-skill.git "$env:USERPROFILE\.gemini\config\skills\idea-to-skill"
+  git clone https://github.com/fdehub/SkillFather.git "$env:USERPROFILE\.gemini\config\skills\skill-father"
   ```
 
-- **Claude Code**：克隆到 `~/.claude/skills/idea-to-skill/`（或项目 `.claude/skills/idea-to-skill/`）：
+- **Claude Code**：克隆到 `~/.claude/skills/skill-father/`（或项目 `.claude/skills/skill-father/`）：
 
   ```bash
   mkdir -p ~/.claude/skills
-  git clone https://github.com/<your-username>/idea-to-skill.git ~/.claude/skills/idea-to-skill
+  git clone https://github.com/fdehub/SkillFather.git ~/.claude/skills/skill-father
   ```
 
-- **Codex**：克隆到 `~/.codex/skills/idea-to-skill/`：
+- **Codex**：克隆到 `~/.codex/skills/skill-father/`：
 
   ```bash
   mkdir -p ~/.codex/skills
-  git clone https://github.com/<your-username>/idea-to-skill.git ~/.codex/skills/idea-to-skill
+  git clone https://github.com/fdehub/SkillFather.git ~/.codex/skills/skill-father
   ```
 
-- **Cursor 及其他兼容 `SKILL.md` 的客户端**：将 `idea-to-skill/SKILL.md` 放入对应工具的 skills 发现目录即可。
+- **Cursor 及其他兼容 `SKILL.md` 的客户端**：将 `skill-father/SKILL.md` 放入对应工具的 skills 发现目录即可。
 
 ### 方式二：直接在对话中引用
 在任意 AI 编程对话中指定读取本仓库的 [SKILL.md](SKILL.md)，并说明你想做的 Skill 主题即可。
 
 ### 触发示例
 安装完成后，在新会话中输入类似话术即可启动：
-- `/idea-to-skill 帮我做一个标书编写与合规审查的 skill`
+- `/skill-father 帮我做一个标书编写与合规审查的 skill`
 - `从想法到 skill：先采访我再设计并验收一个代码安全审计 skill`
-- `用 idea-to-skill 做一个自动整理周报并输出结构化表格的 skill`
+- `用 SkillFather 做一个自动整理周报并输出结构化表格的 skill`
 
 ---
 
@@ -140,6 +140,6 @@ idea-to-skill/
 本项目采用 [MIT 许可证](LICENSE)，允许自由使用、修改与再分发，分发时请保留版权与许可声明。
 
 欢迎提交 Issue 或 Pull Request！反馈问题时请附带所用 AI 客户端、触发提示词、预期行为与实际表现，并注意移除私人数据或凭据。改进本工作流时，请保留以下三项核心不变量：
-1. **分阶段基线确认**（写前先定边界、出图并试跑原型）；
+1. **产品经理主导的分阶段规则基线确认**（写前先定边界、出图并试跑原型）；
 2. **渐进式披露与可溯源清单**（交付 Skill 主文件精简，验收条目可逐条追查来源）；
 3. **作者与独立评审彻底隔离**（冷启动盲测、不轻信交接自述、角色改动边界清晰）。
